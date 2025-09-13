@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeetHost - Minecraft Hosting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 100%);
+        }
+        .green-glow {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+        .text-gradient-green {
+            background: linear-gradient(90deg, #22c55e, #16a34a, #15803d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+        .shiny-bg {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 50%, #0d2818 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .discord-button {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+        }
+        .discord-button:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #22c55e;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+        .glass-effect {
+            background: rgba(13, 40, 24, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .plan-card {
+            background: rgba(13, 40, 24, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(21, 128, 61, 0.05) 100%);
+            z-index: -1;
+        }
+        .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(34, 197, 94, 0.5);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+        .tab-button {
+            background: rgba(13, 40, 24, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.5);
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+        }
+        .tab-button:hover:not(.active) {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.4);
+        }
+        .price-tag {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li i {
+            color: #22c55e;
+            margin-right: 10px;
+        }
+        .order-button {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            transition: all 0.3s ease;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+        }
+        .order-button:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .plan-header {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.3), rgba(21, 128, 61, 0.3));
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .plan-content {
+            padding: 20px;
+        }
+        .view-more-btn {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+        .view-more-btn:hover {
+            background: rgba(34, 197, 94, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.2);
+        }
+        .footer-glow {
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+        }
+        .nav-glow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hidden-plan {
+            display: none;
+        }
+        .server-type-card {
+            background: rgba(13, 40, 24, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .server-type-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(34, 197, 94, 0.5);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+        /* Discord login button style */
+        .discord-login-btn {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .discord-login-btn:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        /* Discord login modal */
+        .discord-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        .discord-modal-content {
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .discord-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .discord-modal-header i {
+            font-size: 2.5rem;
+            color: #5865F2;
+            margin-right: 15px;
+        }
+        .discord-modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .discord-modal-body {
+            margin-bottom: 25px;
+            color: #DCDDDE;
+            line-height: 1.5;
+        }
+        .discord-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .discord-modal-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .discord-modal-primary {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+        }
+        .discord-modal-primary:hover {
+            background: linear-gradient(90deg, #4752C4, #5865F2);
+            transform: translateY(-2px);
+        }
+        .discord-modal-secondary {
+            background: transparent;
+            color: #DCDDDE;
+            border: 1px solid #42454A;
+        }
+        .discord-modal-secondary:hover {
+            background: rgba(79, 84, 92, 0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #72767D;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-modal:hover {
+            color: #DCDDDE;
+        }
+        .discord-modal-footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #72767D;
+        }
+        /* User profile styles */
+        .user-profile-container {
+            position: relative;
+        }
+        .user-profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #5865F2;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .user-profile-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+        }
+        .user-profile-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 300px;
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .user-profile-dropdown.active {
+            display: block;
+        }
+        .user-profile-header {
+            padding: 20px;
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+            text-align: center;
+        }
+        .user-profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+        .user-profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .user-profile-email {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .user-profile-body {
+            padding: 20px;
+        }
+        .cart-section {
+            margin-bottom: 20px;
+        }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: white;
+        }
+        .cart-header i {
+            margin-right: 10px;
+            color: #5865F2;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 15px;
+            color: #DCDDDE;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        .cart-items {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .cart-item-name {
+            font-weight: 500;
+            color: white;
+        }
+        .cart-item-price {
+            color: #5865F2;
+            font-weight: bold;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 10px;
+            color: white;
+        }
+        .cart-total-text {
+            font-weight: bold;
+        }
+        .cart-total-price {
+            color: #5865F2;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .user-profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .user-profile-btn-action {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .view-cart-btn {
+            background: rgba(88, 101, 242, 0.2);
+            color: white;
+            border: 1px solid #5865F2;
+        }
+        .view-cart-btn:hover {
+            background: rgba(88, 101, 242, 0.3);
+        }
+        .checkout-btn {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            color: white;
+            border: 1px solid #22c55e;
+        }
+        .checkout-btn:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+        }
+        .logout-btn {
+            background: rgba(220, 53, 69, 0.2);
+            color: #DC3545;
+            border: 1px solid #DC3545;
+        }
+        .logout-btn:hover {
+            background: rgba(220, 53, 69, 0.3);
+        }
+        .add-to-cart-btn {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+        .add-to-cart-btn:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+            transform: translateY(-2px);
+        }
+        /* Cart page styles */
+        .cart-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        .cart-page.active {
+            display: block;
+        }
+        .cart-page-container {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 100%);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .cart-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .cart-page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        .close-cart-page {
+            font-size: 1.5rem;
+            color: #DCDDDE;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-cart-page:hover {
+            color: white;
+        }
+        .cart-page-items {
+            margin-bottom: 30px;
+        }
+        .cart-page-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(13, 40, 24, 0.5);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .cart-page-item-name {
+            font-weight: 500;
+            color: white;
+            font-size: 1.1rem;
+        }
+        .cart-page-item-price {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .cart-page-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .cart-page-total-text {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .cart-page-total-price {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .cart-page-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .cart-page-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .continue-shopping-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .continue-shopping-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .checkout-page-btn {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            color: white;
+            border: 1px solid #22c55e;
+        }
+        .checkout-page-btn:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+        }
+        /* Payment page styles */
+        .payment-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+        .payment-page.active {
+            display: block;
+        }
+        .payment-page-container {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 100%);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .payment-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .payment-page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        .close-payment-page {
+            font-size: 1.5rem;
+            color: #DCDDDE;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-payment-page:hover {
+            color: white;
+        }
+        .payment-page-content {
+            margin-bottom: 30px;
+        }
+        .payment-info {
+            background: rgba(13, 40, 24, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .payment-info-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .payment-info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #DCDDDE;
+        }
+        .payment-info-item-name {
+            font-weight: 500;
+        }
+        .payment-info-item-price {
+            color: #22c55e;
+            font-weight: bold;
+        }
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .payment-total-price {
+            color: #22c55e;
+        }
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+        .payment-methods-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .payment-method {
+            background: rgba(13, 40, 24, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .payment-method-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .payment-method-details {
+            color: #DCDDDE;
+            margin-bottom: 15px;
+        }
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            margin: 0 auto 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-weight: bold;
+        }
+        .upi-id {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            color: #22c55e;
+        }
+        .payment-instructions {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: #DCDDDE;
+        }
+        .payment-instructions-title {
+            font-weight: bold;
+            color: #22c55e;
+            margin-bottom: 10px;
+        }
+        .payment-instructions ul {
+            padding-left: 20px;
+        }
+        .payment-instructions li {
+            margin-bottom: 5px;
+        }
+        .payment-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .payment-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .cancel-payment-btn {
+            background: rgba(220, 53, 69, 0.2);
+            color: #DC3545;
+            border: 1px solid #DC3545;
+        }
+        .cancel-payment-btn:hover {
+            background: rgba(220, 53, 69, 0.3);
+        }
+        .confirm-payment-btn {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            color: white;
+            border: 1px solid #22c55e;
+        }
+        .confirm-payment-btn:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+        }
+        /* Success page styles */
+        .success-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 4000;
+            overflow-y: auto;
+        }
+        .success-page.active {
+            display: block;
+        }
+        .success-page-container {
+            background: linear-gradient(135deg, #0d2818 0%, #06140d 100%);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 5rem;
+            color: #22c55e;
+            margin-bottom: 20px;
+        }
+        .success-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .success-message {
+            color: #DCDDDE;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .discord-contact {
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        .discord-contact-title {
+            font-weight: bold;
+            color: #5865F2;
+            margin-bottom: 10px;
+        }
+        .discord-contact-info {
+            color: #DCDDDE;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        .close-success-btn {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .close-success-btn:hover {
+            background: linear-gradient(90deg, #15803d, #22c55e);
+        }
+        /* Login required modal */
+        .login-required-modal {
+            display: none;
+            position: fixed;
+            z-index: 5000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        .login-required-content {
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .login-required-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .login-required-header i {
+            font-size: 2.5rem;
+            color: #f59e0b;
+            margin-right: 15px;
+        }
+        .login-required-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .login-required-body {
+            margin-bottom: 25px;
+            color: #DCDDDE;
+            line-height: 1.5;
+        }
+        .login-required-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .login-required-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .login-required-primary {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+        }
+        .login-required-primary:hover {
+            background: linear-gradient(90deg, #4752C4, #5865F2);
+            transform: translateY(-2px);
+        }
+        .login-required-secondary {
+            background: transparent;
+            color: #DCDDDE;
+            border: 1px solid #42454A;
+        }
+        .login-required-secondary:hover {
+            background: rgba(79, 84, 92, 0.3);
+        }
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 6000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .notification.success {
+            background: linear-gradient(90deg, #22c55e, #15803d);
+        }
+        .notification.error {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+        .notification.warning {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+        }
+        .notification.info {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+        }
+        /* Beet logo styles */
+        .beetlogo {
+            display: flex;
+            align-items: center;
+        }
+        .beetlogo-text {
+            color: #f0e6ff;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .beetlogo-blocks {
+            display: flex;
+            margin-right: 10px;
+        }
+        .beetlogo-block {
+            width: 12px;
+            height: 12px;
+            margin-right: 2px;
+        }
+        .dark-gray-block {
+            background-color: #4b5563;
+        }
+        .light-gray-block {
+            background-color: #9ca3af;
+        }
+        .brown-block {
+            background-color: #a16207;
+        }
+    </style>
+</head>
+<body class="shiny-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-4 nav-glow" style="background: rgba(13, 40, 24, 0.7); backdrop-filter: blur(15px);">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="beetlogo">
+                <div class="beetlogo-blocks">
+                </div>
+                <span class="beetlogo-text">BeetHost</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-white font-medium">Home</a>
+                <a href="minecraft.html" class="nav-link text-white font-medium">Minecraft</a>
+                <a href="vps.html" class="nav-link text-white font-medium">VPS</a>
+                <a href="domains.html" class="nav-link text-white font-medium">Domains</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Discord Login Button (shown when not logged in) -->
+                <a href="#" id="discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- User Profile (shown when logged in) -->
+                <div id="user-profile-container" class="user-profile-container" style="display: none;">
+                    <div id="user-profile-btn" class="user-profile-btn">
+                        <img id="user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="user-profile-dropdown" class="user-profile-dropdown">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="dropdown-user-name" class="user-profile-name"></div>
+                            <div id="dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="cart-section">
+                                <div class="cart-header">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Cart</span>
+                                </div>
+                                <div id="cart-content">
+                                    <div class="cart-empty">Cart is empty</div>
+                                </div>
+                            </div>
+                            <div class="user-profile-actions">
+                                <div id="view-cart-btn" class="user-profile-btn-action view-cart-btn">View Cart</div>
+                                <div id="checkout-btn" class="user-profile-btn-action checkout-btn">Checkout</div>
+                                <div id="logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md-hidden" style="background: rgba(13, 40, 24, 0.7); backdrop-filter: blur(15px); margin-top: 10px; padding: 10px; border-radius: 8px;" id="mobile-menu">
+            <a href="index.html" class="block py-2 text-white font-medium">Home</a>
+            <a href="minecraft.html" class="block py-2 text-white font-medium">Minecraft</a>
+            <a href="vps.html" class="block py-2 text-white font-medium">VPS</a>
+            <a href="domains.html" class="block py-2 text-white font-medium">Domains</a>
+            <div class="mt-2">
+                <!-- Mobile Discord Login Button (shown when not logged in) -->
+                <a href="#" id="mobile-discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- Mobile User Profile (shown when logged in) -->
+                <div id="mobile-user-profile-container" class="user-profile-container mt-2" style="display: none;">
+                    <div id="mobile-user-profile-btn" class="user-profile-btn mx-auto">
+                        <img id="mobile-user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="mobile-user-profile-dropdown" class="user-profile-dropdown mt-2">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="mobile-dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="mobile-dropdown-user-name" class="user-profile-name"></div>
+                            <div id="mobile-dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="cart-section">
+                                <div class="cart-header">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Cart</span>
+                                </div>
+                                <div id="mobile-cart-content">
+                                    <div class="cart-empty">Cart is empty</div>
+                                </div>
+                            </div>
+                            <div class="user-profile-actions">
+                                <div id="mobile-view-cart-btn" class="user-profile-btn-action view-cart-btn">View Cart</div>
+                                <div id="mobile-checkout-btn" class="user-profile-btn-action checkout-btn">Checkout</div>
+                                <div id="mobile-logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Discord Login Modal -->
+    <div id="discord-modal" class="discord-modal">
+        <div class="discord-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="discord-modal-header">
+                <i class="fab fa-discord"></i>
+                <h2>Login with Discord</h2>
+            </div>
+            <div class="discord-modal-body">
+                <p>By logging in with Discord, you'll be able to access your hosting dashboard and join our community server.</p>
+            </div>
+            <div class="discord-modal-buttons">
+                <a href="#" class="discord-modal-btn discord-modal-primary" id="confirm-login-btn">
+                    Login
+                </a>
+                <a href="#" class="discord-modal-btn discord-modal-secondary" id="cancel-login-btn">
+                    Cancel
+                </a>
+            </div>
+            <div class="discord-modal-footer">
+                <p>You'll be redirected to Discord to authorize this action in a new tab.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Cart Page -->
+    <div id="cart-page" class="cart-page">
+        <div class="cart-page-container">
+            <div class="cart-page-header">
+                <h2 class="cart-page-title">Your Cart</h2>
+                <span class="close-cart-page">&times;</span>
+            </div>
+            <div class="cart-page-items" id="cart-page-items">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="cart-page-total">
+                <span class="cart-page-total-text">Total:</span>
+                <span class="cart-page-total-price" id="cart-page-total-price">$0.00</span>
+            </div>
+            <div class="cart-page-actions">
+                <div class="cart-page-btn continue-shopping-btn">Continue Shopping</div>
+                <div class="cart-page-btn checkout-page-btn" id="checkout-page-btn">Proceed to Checkout</div>
+            </div>
+        </div>
+    </div>
+    <!-- Payment Page -->
+    <div id="payment-page" class="payment-page">
+        <div class="payment-page-container">
+            <div class="payment-page-header">
+                <h2 class="payment-page-title">Checkout</h2>
+                <span class="close-payment-page">&times;</span>
+            </div>
+            <div class="payment-page-content">
+                <div class="payment-info">
+                    <h3 class="payment-info-title">Order Summary</h3>
+                    <div id="payment-items">
+                        <!-- Payment items will be dynamically added here -->
+                    </div>
+                    <div class="payment-total">
+                        <span>Total:</span>
+                        <span class="payment-total-price" id="payment-total-price">$0.00</span>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <h3 class="payment-methods-title">Payment Method</h3>
+                    <div class="payment-method">
+                        <h4 class="payment-method-name">UPI Payment</h4>
+                        <div class="payment-method-details">Scan the QR code or use the UPI ID below to make the payment</div>
+                        <div class="qr-code">QR Code Image</div>
+                        <div class="upi-id">UPI ID: owner@upi</div>
+                    </div>
+                </div>
+                <div class="payment-instructions">
+                    <h4 class="payment-instructions-title">Payment Instructions</h4>
+                    <ul>
+                        <li>Scan the QR code with any UPI app or use the UPI ID provided</li>
+                        <li>Enter the exact amount shown in the order summary</li>
+                        <li>After successful payment, click "Confirm Payment" button</li>
+                        <li>You will receive further instructions on the next page</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="payment-actions">
+                <div class="payment-btn cancel-payment-btn">Cancel</div>
+                <div class="payment-btn confirm-payment-btn" id="confirm-payment-btn">Confirm Payment</div>
+            </div>
+        </div>
+    </div>
+    <!-- Success Page -->
+    <div id="success-page" class="success-page">
+        <div class="success-page-container">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="success-title">Payment Successful!</h2>
+            <p class="success-message">
+                Thank you for your purchase! Your order has been received and is being processed.
+                Please contact our owner on Discord with your order details to get your server set up.
+            </p>
+            <div class="discord-contact">
+                <h3 class="discord-contact-title">Discord Contact</h3>
+                <div class="discord-contact-info">realredsky</div>
+            </div>
+            <button class="close-success-btn" id="close-success-btn">Continue</button>
+        </div>
+    </div>
+    <!-- Login Required Modal -->
+    <div id="login-required-modal" class="login-required-modal">
+        <div class="login-required-content">
+            <span class="close-modal">&times;</span>
+            <div class="login-required-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Login Required</h2>
+            </div>
+            <div class="login-required-body">
+                <p>You need to login with Discord to complete your purchase. Please login to continue.</p>
+            </div>
+            <div class="login-required-buttons">
+                <a href="#" class="login-required-btn login-required-primary" id="login-now-btn">Login Now</a>
+                <a href="#" class="login-required-btn login-required-secondary" id="cancel-login-required-btn">Cancel</a>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <div class="hero-glow bg-green-600 top-1/4 left-1/4"></div>
+            <div class="hero-glow bg-green-700 bottom-1/4 right-1/4"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">
+                Build Your <span class="text-gradient-green">Minecraft</span> Server
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto fade-in">
+                Premium Minecraft server hosting with instant setup, mod support, and 24/7 uptime guarantee
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in">
+                <button class="cta-button px-8 py-4 rounded-lg text-lg font-semibold" id="view-plans-btn">
+                    View Plans
+                </button>
+                <button class="px-8 py-4 rounded-lg text-lg font-semibold border-2 border-green-500 hover:bg-green-500/10 transition">
+                    Start Free Trial
+                </button>
+            </div>
+            <div class="mt-12 text-center fade-in">
+                <p class="text-lg text-gray-300">You haven't ordered any server yet. Please select a plan.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Why Choose Our <span class="text-gradient-green">Minecraft</span> Hosting
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon floating">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Instant Setup</h3>
+                    <p>Your server is ready to play in seconds, not hours. Start building right away!</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon floating">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Mod Support</h3>
+                    <p>Full support for mods, plugins, and modpacks. One-click install for popular modpacks.</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon floating">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">World Backups</h3>
+                    <p>Automatic daily backups of your world. Restore any point in time with a single click.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Minecraft Plans Section -->
+    <section id="minecraft-plans" class="py-20 gradient-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-6 fade-in">
+                Our <span class="text-gradient-green">Minecraft</span> Plans
+            </h2>
+            <p class="text-center text-gray-400 mb-10 max-w-2xl mx-auto fade-in">
+                Choose the perfect plan for your Minecraft server needs
+            </p>
+            <!-- Plan Type Tabs -->
+            <div class="flex justify-center mb-12 fade-in">
+                <div class="inline-flex rounded-lg overflow-hidden border border-green-500/30">
+                    <button id="budget-tab" class="tab-button active px-6 py-3 text-white font-medium rounded-l-lg">
+                        Budget Plans
+                    </button>
+                    <button id="premium-tab" class="tab-button px-6 py-3 text-white font-medium rounded-r-lg">
+                        Premium Plans
+                    </button>
+                </div>
+            </div>
+            <!-- Budget Plans -->
+            <div id="budget-plans" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="plan-card rounded-xl card-hover fade-in">
+                    <div class="plan-header">
+                        Dirt Plan
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$2.99/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 1GB RAM</li>
+                            <li><i class="fas fa-check"></i> 10 Player Slots</li>
+                            <li><i class="fas fa-check"></i> 1 Plugin Support</li>
+                            <li><i class="fas fa-check"></i> Basic Support</li>
+                            <li><i class="fas fa-check"></i> 1 Backup</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Dirt Plan" data-price="2.99">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in border-2 border-green-500">
+                    <div class="plan-header bg-green-600/30">
+                        Wood Plan
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$4.95/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 2GB RAM</li>
+                            <li><i class="fas fa-check"></i> 20 Player Slots</li>
+                            <li><i class="fas fa-check"></i> 5 Plugin Support</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> 3 Backups</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Wood Plan" data-price="4.95">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in">
+                    <div class="plan-header">
+                        Stone Plan
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$7.42/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 3GB RAM</li>
+                            <li><i class="fas fa-check"></i> 30 Player Slots</li>
+                            <li><i class="fas fa-check"></i> 10 Plugin Support</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> 5 Backups</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Stone Plan" data-price="7.42">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in hidden-plan">
+                    <div class="plan-header">
+                        Iron Plan
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$9.70/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 4GB RAM</li>
+                            <li><i class="fas fa-check"></i> 40 Player Slots</li>
+                            <li><i class="fas fa-check"></i> 15 Plugin Support</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> 7 Backups</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Iron Plan" data-price="9.70">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in hidden-plan border-2 border-yellow-500">
+                    <div class="plan-header bg-yellow-600/30">
+                        Golden Plan
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$14.99/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 6GB RAM</li>
+                            <li><i class="fas fa-check"></i> 60 Player Slots</li>
+                            <li><i class="fas fa-check"></i> Unlimited Plugins</li>
+                            <li><i class="fas fa-check"></i> 24/7 Support</li>
+                            <li><i class="fas fa-check"></i> 10 Backups</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Golden Plan" data-price="14.99">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in hidden-plan">
+                    <div class="plan-header">
+                        ALL PLANS SPECS
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">Custom</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> Custom RAM</li>
+                            <li><i class="fas fa-check"></i> Unlimited Players</li>
+                            <li><i class="fas fa-check"></i> Unlimited Plugins</li>
+                            <li><i class="fas fa-check"></i> Premium Support</li>
+                            <li><i class="fas fa-check"></i> Unlimited Backups</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Custom Plan" data-price="0">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <button id="budget-view-more" class="view-more-btn">View More Plans</button>
+            </div>
+            <!-- Premium Plans -->
+            <div id="premium-plans" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 hidden">
+                <div class="plan-card rounded-xl card-hover fade-in">
+                    <div class="plan-header">
+                        Wood Plan Performance
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$4.95/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 8GB DDR4 RAM</li>
+                            <li><i class="fas fa-check"></i> 4 CPU Cores</li>
+                            <li><i class="fas fa-check"></i> 50GB NVMe SSD</li>
+                            <li><i class="fas fa-check"></i> 1Gbps Connection</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Wood Plan Performance" data-price="4.95">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in border-2 border-green-500">
+                    <div class="plan-header bg-green-600/30">
+                        Iron Plan Performance
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$7.42/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 8GB DDR4 RAM</li>
+                            <li><i class="fas fa-check"></i> 4 CPU Cores</li>
+                            <li><i class="fas fa-check"></i> 80GB NVMe SSD</li>
+                            <li><i class="fas fa-check"></i> 1Gbps Connection</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Iron Plan Performance" data-price="7.42">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in">
+                    <div class="plan-header">
+                        Diamond Plan Performance
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$9.70/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 12GB DDR4 RAM</li>
+                            <li><i class="fas fa-check"></i> 6 CPU Cores</li>
+                            <li><i class="fas fa-check"></i> 120GB NVMe SSD</li>
+                            <li><i class="fas fa-check"></i> 1Gbps Connection</li>
+                            <li><i class="fas fa-check"></i> Premium Support</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Diamond Plan Performance" data-price="9.70">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="plan-card rounded-xl card-hover fade-in hidden-plan border-2 border-purple-500">
+                    <div class="plan-header bg-purple-600/30">
+                        Netherite Plan Performance
+                    </div>
+                    <div class="plan-content">
+                        <div class="text-center mb-4">
+                            <span class="price-tag">$18.28/mo</span>
+                        </div>
+                        <ul class="feature-list mb-6">
+                            <li><i class="fas fa-check"></i> 16GB DDR4 RAM</li>
+                            <li><i class="fas fa-check"></i> 8 CPU Cores</li>
+                            <li><i class="fas fa-check"></i> 200GB NVMe SSD</li>
+                            <li><i class="fas fa-check"></i> 1Gbps Connection</li>
+                            <li><i class="fas fa-check"></i> Premium Support</li>
+                        </ul>
+                        <button class="add-to-cart-btn" data-plan="Netherite Plan Performance" data-price="18.28">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <button id="premium-view-more" class="view-more-btn hidden">View More Plans</button>
+            </div>
+        </div>
+    </section>
+    <!-- Server Types Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Popular <span class="text-gradient-green">Server Types</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="server-type-card card-hover fade-in">
+                    <div class="text-5xl mb-4 feature-icon floating">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Spigot</h3>
+                    <p class="text-gray-400">High-performance Minecraft server with plugin support</p>
+                </div>
+                <div class="server-type-card card-hover fade-in">
+                    <div class="text-5xl mb-4 feature-icon floating">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Paper</h3>
+                    <p class="text-gray-400">Optimized server software for better performance</p>
+                </div>
+                <div class="server-type-card card-hover fade-in">
+                    <div class="text-5xl mb-4 feature-icon floating">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Bukkit</h3>
+                    <p class="text-gray-400">Modding API for creating custom Minecraft experiences</p>
+                </div>
+                <div class="server-type-card card-hover fade-in">
+                    <div class="text-5xl mb-4 feature-icon floating">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Vanilla</h3>
+                    <p class="text-gray-400">Pure Minecraft experience without modifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-10" style="background-color: #04150c; border-top: 1px solid rgba(34, 197, 94, 0.2);">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="beetlogo">
+                        <div class="beetlogo-blocks">
+                            <div class="beetlogo-block dark-gray-block"></div>
+                            <div class="beetlogo-block light-gray-block"></div>
+                            <div class="beetlogo-block brown-block"></div>
+                        </div>
+                        <span class="beetlogo-text">BeetHost</span>
+                    </div>
+                    <p class="mt-2 text-gray-400">© 2023 BeetHost. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://discord.gg/dsxZb62r" target="_blank" class="text-gray-400 hover:text-green-500 transition">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <p class="text-green-400 font-medium footer-glow">Made by Travis</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Cart management
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Function to update cart display
+        function updateCartDisplay() {
+            const cartContent = document.getElementById('cart-content');
+            const mobileCartContent = document.getElementById('mobile-cart-content');
+            if (cart.length === 0) {
+                cartContent.innerHTML = '<div class="cart-empty">Cart is empty</div>';
+                mobileCartContent.innerHTML = '<div class="cart-empty">Cart is empty</div>';
+            } else {
+                let cartHTML = '<div class="cart-items">';
+                let total = 0;
+                cart.forEach(item => {
+                    cartHTML += `
+                        <div class="cart-item">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += item.price;
+                });
+                cartHTML += '</div>';
+                cartHTML += `
+                    <div class="cart-total">
+                        <span class="cart-total-text">Total:</span>
+                        <span class="cart-total-price">$${total.toFixed(2)}</span>
+                    </div>
+                `;
+                cartContent.innerHTML = cartHTML;
+                mobileCartContent.innerHTML = cartHTML;
+            }
+            // Save cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Function to add item to cart
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartDisplay();
+            // Show notification
+            showNotification(`${name} added to cart!`, 'success');
+        }
+
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Function to check if user is logged in
+        function checkLoginStatus() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const discordLoginBtn = document.getElementById('discord-login-btn');
+            const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+            const userProfileContainer = document.getElementById('user-profile-container');
+            const mobileUserProfileContainer = document.getElementById('mobile-user-profile-container');
+
+            if (user) {
+                // User is logged in
+                discordLoginBtn.style.display = 'none';
+                mobileDiscordLoginBtn.style.display = 'none';
+                userProfileContainer.style.display = 'block';
+                mobileUserProfileContainer.style.display = 'block';
+
+                // Set user avatar
+                document.getElementById('user-avatar').src = user.avatar;
+                document.getElementById('dropdown-user-avatar').src = user.avatar;
+                document.getElementById('mobile-user-avatar').src = user.avatar;
+                document.getElementById('mobile-dropdown-user-avatar').src = user.avatar;
+
+                // Set user name and email
+                document.getElementById('dropdown-user-name').textContent = user.username;
+                document.getElementById('dropdown-user-email').textContent = user.email;
+                document.getElementById('mobile-dropdown-user-name').textContent = user.username;
+                document.getElementById('mobile-dropdown-user-email').textContent = user.email;
+
+                // Update cart display
+                updateCartDisplay();
+            } else {
+                // User is not logged in
+                discordLoginBtn.style.display = 'flex';
+                mobileDiscordLoginBtn.style.display = 'flex';
+                userProfileContainer.style.display = 'none';
+                mobileUserProfileContainer.style.display = 'none';
+            }
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Discord login modal
+        const discordModal = document.getElementById('discord-modal');
+        const discordLoginBtn = document.getElementById('discord-login-btn');
+        const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+        const closeModal = document.querySelector('.close-modal');
+        const cancelLoginBtn = document.getElementById('cancel-login-btn');
+        const confirmLoginBtn = document.getElementById('confirm-login-btn');
+
+        // Open modal when login button is clicked
+        discordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        mobileDiscordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', () => {
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when Cancel is clicked
+        cancelLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', (e) => {
+            if (e.target === discordModal) {
+                discordModal.style.display = 'none';
+            }
+        });
+
+        // Handle confirm login button - Open Discord OAuth in a new tab
+        confirmLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Store the intent to join Discord server in localStorage
+            localStorage.setItem('joinDiscordServer', 'true');
+
+            // Open Discord OAuth in a new tab
+            const clientId = '1414955989610008586';
+            const redirectUri = 'https://www.beethost.xyz/';
+            const scopes = 'identify email';
+
+            const oauthUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}`;
+
+            // Open in a new tab
+            window.open(oauthUrl, '_blank');
+
+            // Close the modal
+            discordModal.style.display = 'none';
+
+            // Show notification
+            showNotification('Please complete the login in the new tab', 'info');
+        });
+
+        // Function to get user info from Discord API
+        async function getUserInfo(code) {
+            try {
+                // In a real implementation, you would exchange the code for an access token on your server
+                // For this demo, we'll simulate getting user info from Discord
+
+                // Simulate API call to get user info
+                // In a real app, this would be a server-side call to Discord's API
+                const mockUserInfo = {
+                    id: '123456789',
+                    username: 'DiscordUser',
+                    email: 'user@example.com',
+                    avatar: 'https://cdn.discordapp.com/embed/avatars/0.png'
+                };
+
+                return mockUserInfo;
+            } catch (error) {
+                console.error('Error getting user info:', error);
+                showNotification('Failed to login with Discord. Please try again.', 'error');
+                return null;
+            }
+        }
+
+        // Check if user should be redirected to Discord server after login
+        window.addEventListener('load', async () => {
+            // Check if we have a code parameter in the URL (indicating OAuth callback)
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+
+            // If we have a code and the user intended to join the server
+            if (code && localStorage.getItem('joinDiscordServer') === 'true') {
+                // Clear the flag
+                localStorage.removeItem('joinDiscordServer');
+
+                // Get user info from Discord
+                const userInfo = await getUserInfo(code);
+
+                if (userInfo) {
+                    // Save user to localStorage
+                    localStorage.setItem('user', JSON.stringify(userInfo));
+
+                    // Show success notification
+                    showNotification('Successfully logged in with Discord!', 'success');
+
+                    // Redirect to Discord server
+                    window.open('https://discord.gg/dsxZb62r', '_blank');
+
+                    // Update UI
+                    checkLoginStatus();
+
+                    // Clean up the URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            } else {
+                // Just check login status
+                checkLoginStatus();
+            }
+        });
+
+        // User profile dropdown toggle
+        const userProfileBtn = document.getElementById('user-profile-btn');
+        const userProfileDropdown = document.getElementById('user-profile-dropdown');
+        const mobileUserProfileBtn = document.getElementById('mobile-user-profile-btn');
+        const mobileUserProfileDropdown = document.getElementById('mobile-user-profile-dropdown');
+
+        userProfileBtn.addEventListener('click', () => {
+            userProfileDropdown.classList.toggle('active');
+        });
+
+        mobileUserProfileBtn.addEventListener('click', () => {
+            mobileUserProfileDropdown.classList.toggle('active');
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userProfileBtn.contains(e.target) && !userProfileDropdown.contains(e.target)) {
+                userProfileDropdown.classList.remove('active');
+            }
+            if (!mobileUserProfileBtn.contains(e.target) && !mobileUserProfileDropdown.contains(e.target)) {
+                mobileUserProfileDropdown.classList.remove('active');
+            }
+        });
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            userProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        mobileLogoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            mobileUserProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        // View cart functionality
+        const viewCartBtn = document.getElementById('view-cart-btn');
+        const mobileViewCartBtn = document.getElementById('mobile-view-cart-btn');
+        const cartPage = document.getElementById('cart-page');
+        const closeCartPage = document.querySelector('.close-cart-page');
+        const continueShoppingBtn = document.querySelector('.continue-shopping-btn');
+
+        viewCartBtn.addEventListener('click', () => {
+            updateCartPage();
+            cartPage.classList.add('active');
+            userProfileDropdown.classList.remove('active');
+        });
+
+        mobileViewCartBtn.addEventListener('click', () => {
+            updateCartPage();
+            cartPage.classList.add('active');
+            mobileUserProfileDropdown.classList.remove('active');
+        });
+
+        closeCartPage.addEventListener('click', () => {
+            cartPage.classList.remove('active');
+        });
+
+        continueShoppingBtn.addEventListener('click', () => {
+            cartPage.classList.remove('active');
+        });
+
+        // Function to update cart page
+        function updateCartPage() {
+            const cartPageItems = document.getElementById('cart-page-items');
+            const cartPageTotalPrice = document.getElementById('cart-page-total-price');
+            if (cart.length === 0) {
+                cartPageItems.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                cartPageTotalPrice.textContent = '$0.00';
+            } else {
+                let cartHTML = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    cartHTML += `
+                        <div class="cart-page-item">
+                            <span class="cart-page-item-name">${item.name}</span>
+                            <span class="cart-page-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += item.price;
+                });
+                cartPageItems.innerHTML = cartHTML;
+                cartPageTotalPrice.textContent = `$${total.toFixed(2)}`;
+            }
+        }
+
+        // Checkout functionality
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const mobileCheckoutBtn = document.getElementById('mobile-checkout-btn');
+        const checkoutPageBtn = document.getElementById('checkout-page-btn');
+        const paymentPage = document.getElementById('payment-page');
+        const closePaymentPage = document.querySelector('.close-payment-page');
+        const cancelPaymentBtn = document.querySelector('.cancel-payment-btn');
+        const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+        const successPage = document.getElementById('success-page');
+        const closeSuccessBtn = document.getElementById('close-success-btn');
+        const loginRequiredModal = document.getElementById('login-required-modal');
+        const loginNowBtn = document.getElementById('login-now-btn');
+        const cancelLoginRequiredBtn = document.getElementById('cancel-login-required-btn');
+
+        checkoutBtn.addEventListener('click', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                // User is not logged in, show login required modal
+                loginRequiredModal.style.display = 'block';
+            } else if (cart.length === 0) {
+                // Cart is empty
+                showNotification('Your cart is empty!', 'warning');
+            } else {
+                // User is logged in and cart is not empty, proceed to payment
+                updatePaymentPage();
+                paymentPage.classList.add('active');
+                userProfileDropdown.classList.remove('active');
+            }
+        });
+
+        mobileCheckoutBtn.addEventListener('click', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                // User is not logged in, show login required modal
+                loginRequiredModal.style.display = 'block';
+            } else if (cart.length === 0) {
+                // Cart is empty
+                showNotification('Your cart is empty!', 'warning');
+            } else {
+                // User is logged in and cart is not empty, proceed to payment
+                updatePaymentPage();
+                paymentPage.classList.add('active');
+                mobileUserProfileDropdown.classList.remove('active');
+            }
+        });
+
+        checkoutPageBtn.addEventListener('click', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                // User is not logged in, show login required modal
+                loginRequiredModal.style.display = 'block';
+            } else if (cart.length === 0) {
+                // Cart is empty
+                showNotification('Your cart is empty!', 'warning');
+            } else {
+                // User is logged in and cart is not empty, proceed to payment
+                updatePaymentPage();
+                paymentPage.classList.add('active');
+                cartPage.classList.remove('active');
+            }
+        });
+
+        // Login required modal functionality
+        loginNowBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginRequiredModal.style.display = 'none';
+            discordModal.style.display = 'block';
+        });
+
+        cancelLoginRequiredBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginRequiredModal.style.display = 'none';
+        });
+
+        // Close login required modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginRequiredModal) {
+                loginRequiredModal.style.display = 'none';
+            }
+        });
+
+        // Function to update payment page
+        function updatePaymentPage() {
+            const paymentItems = document.getElementById('payment-items');
+            const paymentTotalPrice = document.getElementById('payment-total-price');
+            if (cart.length === 0) {
+                paymentItems.innerHTML = '<div class="cart-empty">No items in cart</div>';
+                paymentTotalPrice.textContent = '$0.00';
+            } else {
+                let paymentHTML = '';
+                let total = 0;
+                cart.forEach(item => {
+                    paymentHTML += `
+                        <div class="payment-info-item">
+                            <span class="payment-info-item-name">${item.name}</span>
+                            <span class="payment-info-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += item.price;
+                });
+                paymentItems.innerHTML = paymentHTML;
+                paymentTotalPrice.textContent = `$${total.toFixed(2)}`;
+            }
+        }
+
+        // Payment page functionality
+        closePaymentPage.addEventListener('click', () => {
+            paymentPage.classList.remove('active');
+        });
+
+        cancelPaymentBtn.addEventListener('click', () => {
+            paymentPage.classList.remove('active');
+        });
+
+        confirmPaymentBtn.addEventListener('click', () => {
+            // In a real app, this would verify the payment
+            // For demo purposes, we'll just show the success page
+            paymentPage.classList.remove('active');
+            successPage.classList.add('active');
+            // Clear cart
+            cart = [];
+            updateCartDisplay();
+        });
+
+        // Success page functionality
+        closeSuccessBtn.addEventListener('click', () => {
+            successPage.classList.remove('active');
+        });
+
+        // Add to cart functionality for all plan buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const planName = button.getAttribute('data-plan');
+                const planPrice = parseFloat(button.getAttribute('data-price'));
+                if (planName === 'Custom Plan') {
+                    // For custom plan, show a message instead of adding to cart
+                    showNotification('Please contact us for custom plans', 'info');
+                } else {
+                    addToCart(planName, planPrice);
+                }
+            });
+        });
+
+        // View plans button
+        const viewPlansBtn = document.getElementById('view-plans-btn');
+        viewPlansBtn.addEventListener('click', () => {
+            document.getElementById('minecraft-plans').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Plan tabs functionality
+        const budgetTab = document.getElementById('budget-tab');
+        const premiumTab = document.getElementById('premium-tab');
+        const budgetPlans = document.getElementById('budget-plans');
+        const premiumPlans = document.getElementById('premium-plans');
+        const budgetViewMore = document.getElementById('budget-view-more');
+        const premiumViewMore = document.getElementById('premium-view-more');
+
+        budgetTab.addEventListener('click', () => {
+            budgetTab.classList.add('active');
+            premiumTab.classList.remove('active');
+            budgetPlans.classList.remove('hidden');
+            premiumPlans.classList.add('hidden');
+            budgetViewMore.classList.remove('hidden');
+            premiumViewMore.classList.add('hidden');
+        });
+
+        premiumTab.addEventListener('click', () => {
+            premiumTab.classList.add('active');
+            budgetTab.classList.remove('active');
+            premiumPlans.classList.remove('hidden');
+            budgetPlans.classList.add('hidden');
+            premiumViewMore.classList.remove('hidden');
+            budgetViewMore.classList.add('hidden');
+        });
+
+        // View more functionality for budget plans
+        budgetViewMore.addEventListener('click', () => {
+            const hiddenPlans = budgetPlans.querySelectorAll('.hidden-plan');
+            hiddenPlans.forEach(plan => {
+                plan.classList.toggle('hidden-plan');
+            });
+            budgetViewMore.textContent = budgetViewMore.textContent === 'View More Plans' ? 'View Less Plans' : 'View More Plans';
+        });
+
+        // View more functionality for premium plans
+        premiumViewMore.addEventListener('click', () => {
+            const hiddenPlans = premiumPlans.querySelectorAll('.hidden-plan');
+            hiddenPlans.forEach(plan => {
+                plan.classList.toggle('hidden-plan');
+            });
+            premiumViewMore.textContent = premiumViewMore.textContent === 'View More Plans' ? 'View Less Plans' : 'View More Plans';
+        });
+    </script>
+</body>
+</html>

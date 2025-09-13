@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Hosting - Domains</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+        }
+        .white-glow {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        .text-gradient-white {
+            background: linear-gradient(90deg, #ffffff, #e5e5e5, #cccccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        .shiny-bg {
+            background: linear-gradient(135deg, #000000 0%, #333333 50%, #000000 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .discord-button {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+        }
+        .discord-button:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            color: #000;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #cccccc, #ffffff);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+        .domain-search {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-blur: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .tld-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .tld-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        .domain-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .domain-extension {
+            font-size: 2rem;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+        /* Discord login button style */
+        .discord-login-btn {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .discord-login-btn:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        /* Discord login modal */
+        .discord-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        .discord-modal-content {
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .discord-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .discord-modal-header i {
+            font-size: 2.5rem;
+            color: #5865F2;
+            margin-right: 15px;
+        }
+        .discord-modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .discord-modal-body {
+            margin-bottom: 25px;
+            color: #DCDDDE;
+            line-height: 1.5;
+        }
+        .discord-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .discord-modal-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .discord-modal-primary {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+        }
+        .discord-modal-primary:hover {
+            background: linear-gradient(90deg, #4752C4, #5865F2);
+            transform: translateY(-2px);
+        }
+        .discord-modal-secondary {
+            background: transparent;
+            color: #DCDDDE;
+            border: 1px solid #42454A;
+        }
+        .discord-modal-secondary:hover {
+            background: rgba(79, 84, 92, 0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #72767D;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-modal:hover {
+            color: #DCDDDE;
+        }
+        .discord-modal-footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #72767D;
+        }
+        /* User profile styles */
+        .user-profile-container {
+            position: relative;
+        }
+        .user-profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #5865F2;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .user-profile-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+        }
+        .user-profile-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 300px;
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .user-profile-dropdown.active {
+            display: block;
+        }
+        .user-profile-header {
+            padding: 20px;
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+            text-align: center;
+        }
+        .user-profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+        .user-profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .user-profile-email {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .user-profile-body {
+            padding: 20px;
+        }
+        .user-profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .user-profile-btn-action {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .logout-btn {
+            background: rgba(220, 53, 69, 0.2);
+            color: #DC3545;
+            border: 1px solid #DC3545;
+        }
+        .logout-btn:hover {
+            background: rgba(220, 53, 69, 0.3);
+        }
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 6000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .notification.success {
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            color: #000;
+        }
+        .notification.error {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+        .notification.info {
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            color: #000;
+        }
+        /* Discord redirect banner */
+        .discord-redirect-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .discord-redirect-banner.show {
+            display: flex;
+        }
+        .discord-redirect-banner p {
+            margin: 0;
+            font-weight: 500;
+        }
+        .discord-redirect-btn {
+            background: white;
+            color: #5865F2;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .discord-redirect-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+        /* Beet logo styles */
+        .beetlogo {
+            display: flex;
+            align-items: center;
+        }
+        .beetlogo-text {
+            color: #f0e6ff;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .beetlogo-b {
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-right: 2px;
+        }
+    </style>
+</head>
+<body class="shiny-bg">
+    <!-- Discord Redirect Banner -->
+    <div id="discord-redirect-banner" class="discord-redirect-banner">
+        <p>Successfully logged in! Join our Discord server to get started.</p>
+        <button id="discord-redirect-btn" class="discord-redirect-btn">Join Discord Server</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-lg py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="beetlogo">
+                <span class="beetlogo-text"><span class="beetlogo-b">B</span>eetHost</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-white font-medium">Home</a>
+                <a href="minecraft.html" class="nav-link text-white font-medium">Minecraft</a>
+                <a href="vps.html" class="nav-link text-white font-medium">VPS</a>
+                <a href="domains.html" class="nav-link text-white font-medium">Domains</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Discord Login Button (shown when not logged in) -->
+                <a href="#" id="discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- User Profile (shown when logged in) -->
+                <div id="user-profile-container" class="user-profile-container" style="display: none;">
+                    <div id="user-profile-btn" class="user-profile-btn">
+                        <img id="user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="user-profile-dropdown" class="user-profile-dropdown">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="dropdown-user-name" class="user-profile-name"></div>
+                            <div id="dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="user-profile-actions">
+                                <div id="logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md-hidden bg-black/90 backdrop-blur-lg mt-2 py-4 px-4" id="mobile-menu">
+            <a href="index.html" class="block py-2 text-white font-medium">Home</a>
+            <a href="minecraft.html" class="block py-2 text-white font-medium">Minecraft</a>
+            <a href="vps.html" class="block py-2 text-white font-medium">VPS</a>
+            <a href="domains.html" class="block py-2 text-white font-medium">Domains</a>
+            <div class="mt-2">
+                <!-- Mobile Discord Login Button (shown when not logged in) -->
+                <a href="#" id="mobile-discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- Mobile User Profile (shown when logged in) -->
+                <div id="mobile-user-profile-container" class="user-profile-container mt-2" style="display: none;">
+                    <div id="mobile-user-profile-btn" class="user-profile-btn mx-auto">
+                        <img id="mobile-user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="mobile-user-profile-dropdown" class="user-profile-dropdown mt-2">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="mobile-dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="mobile-dropdown-user-name" class="user-profile-name"></div>
+                            <div id="mobile-dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="user-profile-actions">
+                                <div id="mobile-logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Discord Login Modal -->
+    <div id="discord-modal" class="discord-modal">
+        <div class="discord-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="discord-modal-header">
+                <i class="fab fa-discord"></i>
+                <h2>Login with Discord</h2>
+            </div>
+            <div class="discord-modal-body">
+                <p>By logging in with Discord, you'll be able to access your hosting dashboard and join our community server.</p>
+            </div>
+            <div class="discord-modal-buttons">
+                <a href="#" class="discord-modal-btn discord-modal-primary" id="confirm-login-btn">
+                    Login
+                </a>
+                <a href="#" class="discord-modal-btn discord-modal-secondary" id="cancel-login-btn">
+                    Cancel
+                </a>
+            </div>
+            <div class="discord-modal-footer">
+                <p>You'll be redirected to Discord to authorize this action in a new tab.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-white rounded-full filter blur-3xl opacity-10 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-white rounded-full filter blur-3xl opacity-10 animate-pulse"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">
+                Find Your Perfect <span class="text-gradient-white">Domain</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto fade-in">
+                Search and register your ideal domain name with our easy-to-use domain registration service
+            </p>
+            <div class="max-w-2xl mx-auto mb-10 fade-in">
+                <div class="flex flex-col sm:flex-row domain-search rounded-lg overflow-hidden">
+                    <input type="text" placeholder="Enter your domain name..." class="flex-grow px-6 py-4 bg-transparent text-white placeholder-gray-400 outline-none">
+                    <button class="cta-button px-8 py-4 font-semibold">
+                        Search
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 fade-in">
+                <span class="tld-badge px-4 py-2 rounded-full">.com</span>
+                <span class="tld-badge px-4 py-2 rounded-full">.net</span>
+                <span class="tld-badge px-4 py-2 rounded-full">.org</span>
+                <span class="tld-badge px-4 py-2 rounded-full">.io</span>
+                <span class="tld-badge px-4 py-2 rounded-full">.dev</span>
+                <span class="tld-badge px-4 py-2 rounded-full">.app</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Why Choose Our <span class="text-gradient-white">Domain</span> Services
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-black/50 backdrop-blur-lg p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Wide Selection</h3>
+                    <p>Hundreds of domain extensions to choose from, including new TLDs for every niche.</p>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Free Privacy</h3>
+                    <p>Protect your personal information with free WHOIS privacy protection on all domains.</p>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Easy Management</h3>
+                    <p>Intuitive control panel to manage DNS, forwarding, and other domain settings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Pricing Section -->
+    <section class="py-20 gradient-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Popular <span class="text-gradient-white">Domain</span> Extensions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.com</div>
+                    <div class="domain-price mb-4">$12.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">The most popular domain extension</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.net</div>
+                    <div class="domain-price mb-4">$14.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Ideal for tech companies</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.org</div>
+                    <div class="domain-price mb-4">$13.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Perfect for non-profits</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.io</div>
+                    <div class="domain-price mb-4">$39.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Trending for startups</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.dev</div>
+                    <div class="domain-price mb-4">$17.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">For developers and coders</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.app</div>
+                    <div class="domain-price mb-4">$19.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Perfect for mobile apps</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.co</div>
+                    <div class="domain-price mb-4">$29.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Short for company</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+                <div class="bg-black/50 backdrop-blur-lg p-6 rounded-xl card-hover fade-in">
+                    <div class="domain-extension mb-2">.xyz</div>
+                    <div class="domain-price mb-4">$2.99<span class="text-sm font-normal">/year</span></div>
+                    <p class="text-gray-400 mb-4">Affordable and versatile</p>
+                    <button class="w-full py-2 rounded-lg border border-white hover:bg-white/10 transition">
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transfer Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-black/50 backdrop-blur-lg p-10 rounded-xl fade-in">
+                <h2 class="text-3xl font-bold mb-6 text-center">
+                    <span class="text-gradient-white">Transfer</span> Your Domain
+                </h2>
+                <p class="text-center mb-8 max-w-2xl mx-auto">
+                    Transfer your domain to BeetHost and enjoy our reliable service, free privacy protection, and easy management tools.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="cta-button px-8 py-3 rounded-lg font-semibold">
+                        Transfer Domain
+                    </button>
+                    <button class="px-8 py-3 rounded-lg font-semibold border-2 border-white hover:bg-white/10 transition">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black/80 backdrop-blur-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="beetlogo">
+                        <span class="beetlogo-text"><span class="beetlogo-b">B</span>eetHost</span>
+                    </div>
+                    <p class="mt-2 text-gray-400">© 2023 BeetHost. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://discord.gg/dsxZb62r" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-500 text-sm">
+                <p>Made by Travis</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to check if user is logged in
+        function checkLoginStatus() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const discordLoginBtn = document.getElementById('discord-login-btn');
+            const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+            const userProfileContainer = document.getElementById('user-profile-container');
+            const mobileUserProfileContainer = document.getElementById('mobile-user-profile-container');
+
+            if (user) {
+                // User is logged in
+                discordLoginBtn.style.display = 'none';
+                mobileDiscordLoginBtn.style.display = 'none';
+                userProfileContainer.style.display = 'block';
+                mobileUserProfileContainer.style.display = 'block';
+
+                // Set user avatar
+                document.getElementById('user-avatar').src = user.avatar;
+                document.getElementById('dropdown-user-avatar').src = user.avatar;
+                document.getElementById('mobile-user-avatar').src = user.avatar;
+                document.getElementById('mobile-dropdown-user-avatar').src = user.avatar;
+
+                // Set user name and email
+                document.getElementById('dropdown-user-name').textContent = user.username;
+                document.getElementById('dropdown-user-email').textContent = user.email;
+                document.getElementById('mobile-dropdown-user-name').textContent = user.username;
+                document.getElementById('mobile-dropdown-user-email').textContent = user.email;
+
+                // Check if user should be redirected to Discord server
+                if (localStorage.getItem('redirectToDiscord') === 'true') {
+                    // Show the banner
+                    document.getElementById('discord-redirect-banner').classList.add('show');
+                    // Remove the flag
+                    localStorage.removeItem('redirectToDiscord');
+                }
+            } else {
+                // User is not logged in
+                discordLoginBtn.style.display = 'flex';
+                mobileDiscordLoginBtn.style.display = 'flex';
+                userProfileContainer.style.display = 'none';
+                mobileUserProfileContainer.style.display = 'none';
+            }
+        }
+
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Discord login modal
+        const discordModal = document.getElementById('discord-modal');
+        const discordLoginBtn = document.getElementById('discord-login-btn');
+        const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+        const closeModal = document.querySelector('.close-modal');
+        const cancelLoginBtn = document.getElementById('cancel-login-btn');
+        const confirmLoginBtn = document.getElementById('confirm-login-btn');
+
+        // Open modal when login button is clicked
+        discordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        mobileDiscordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', () => {
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when Cancel is clicked
+        cancelLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', (e) => {
+            if (e.target === discordModal) {
+                discordModal.style.display = 'none';
+            }
+        });
+
+        // Handle confirm login button - Open Discord OAuth in a new tab
+        confirmLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Store the intent to join Discord server in localStorage
+            localStorage.setItem('joinDiscordServer', 'true');
+
+            // Open Discord OAuth in a new tab
+            const clientId = '1414955989610008586';
+            const redirectUri = 'https://www.beethost.xyz/';
+            const scopes = 'identify email';
+
+            const oauthUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}`;
+
+            // Open in a new tab
+            window.open(oauthUrl, '_blank');
+
+            // Close the modal
+            discordModal.style.display = 'none';
+
+            // Show notification
+            showNotification('Please complete the login in the new tab', 'info');
+        });
+
+        // Function to get user info from Discord API
+        async function getUserInfo(code) {
+            try {
+                // In a real implementation, you would exchange the code for an access token on your server
+                // For this demo, we'll simulate getting user info from Discord
+
+                // Simulate API call to get user info
+                // In a real app, this would be a server-side call to Discord's API
+                const mockUserInfo = {
+                    id: '123456789',
+                    username: 'DiscordUser',
+                    email: 'user@example.com',
+                    avatar: 'https://cdn.discordapp.com/embed/avatars/0.png'
+                };
+
+                return mockUserInfo;
+            } catch (error) {
+                console.error('Error getting user info:', error);
+                showNotification('Failed to login with Discord. Please try again.', 'error');
+                return null;
+            }
+        }
+
+        // Check if user should be redirected to Discord server after login
+        window.addEventListener('load', async () => {
+            // Check if we have a code parameter in the URL (indicating OAuth callback)
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+
+            // If we have a code and the user intended to join the server
+            if (code && localStorage.getItem('joinDiscordServer') === 'true') {
+                // Clear the flag
+                localStorage.removeItem('joinDiscordServer');
+
+                // Get user info from Discord
+                const userInfo = await getUserInfo(code);
+
+                if (userInfo) {
+                    // Save user to localStorage
+                    localStorage.setItem('user', JSON.stringify(userInfo));
+
+                    // Set flag to redirect to Discord server
+                    localStorage.setItem('redirectToDiscord', 'true');
+
+                    // Show success notification
+                    showNotification('Successfully logged in with Discord!', 'success');
+
+                    // Update UI
+                    checkLoginStatus();
+
+                    // Clean up the URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            } else {
+                // Just check login status
+                checkLoginStatus();
+            }
+        });
+
+        // User profile dropdown toggle
+        const userProfileBtn = document.getElementById('user-profile-btn');
+        const userProfileDropdown = document.getElementById('user-profile-dropdown');
+        const mobileUserProfileBtn = document.getElementById('mobile-user-profile-btn');
+        const mobileUserProfileDropdown = document.getElementById('mobile-user-profile-dropdown');
+
+        userProfileBtn.addEventListener('click', () => {
+            userProfileDropdown.classList.toggle('active');
+        });
+
+        mobileUserProfileBtn.addEventListener('click', () => {
+            mobileUserProfileDropdown.classList.toggle('active');
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userProfileBtn.contains(e.target) && !userProfileDropdown.contains(e.target)) {
+                userProfileDropdown.classList.remove('active');
+            }
+            if (!mobileUserProfileBtn.contains(e.target) && !mobileUserProfileDropdown.contains(e.target)) {
+                mobileUserProfileDropdown.classList.remove('active');
+            }
+        });
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            userProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        mobileLogoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            mobileUserProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        // Discord redirect banner functionality
+        const discordRedirectBanner = document.getElementById('discord-redirect-banner');
+        const discordRedirectBtn = document.getElementById('discord-redirect-btn');
+
+        discordRedirectBtn.addEventListener('click', () => {
+            // Open Discord server in a new tab
+            window.open('https://discord.gg/dsxZb62r', '_blank');
+            // Hide the banner
+            discordRedirectBanner.classList.remove('show');
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

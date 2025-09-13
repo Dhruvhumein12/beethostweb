@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeetHost - Premium Hosting Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            /* Using the provided image as background */
+            background-image: url('https://z-cdn-media.chatglm.cn/files/c03b9586-53ea-4f87-917f-673f0efb523f_pasted_image_1756459897280.png?auth_key=1787995962-b313b1367b83465f86543a9ade04898e-0-9f6f7461371928089cf8c397368e5809');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f0e6ff;
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            /* Set to transparent to show the body background */
+            background: transparent;
+        }
+        .purple-glow {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+        }
+        .text-gradient-purple {
+            background: linear-gradient(90deg, #a855f7, #8b5cf6, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.3);
+        }
+        /* Removed shiny-bg animation and set to transparent */
+        .shiny-bg {
+            background: transparent;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .discord-button {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+        }
+        .discord-button:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #a855f7;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #7c3aed;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #7c3aed, #6d28d9);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(147, 51, 234, 0.3);
+        }
+        .glass-effect {
+            background: rgba(55, 15, 85, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .server-status-card {
+            background: rgba(55, 15, 85, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+        .server-status-card:hover {
+            background: rgba(55, 15, 85, 0.7);
+            border-color: rgba(147, 51, 234, 0.5);
+            transform: translateY(-5px);
+        }
+        .status-online {
+            color: #10b981;
+        }
+        .status-maintenance {
+            color: #f59e0b;
+        }
+        .ping-indicator {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .ping-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #a855f7);
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+        .service-card {
+            background: rgba(55, 15, 85, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            z-index: -1;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(147, 51, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.3);
+        }
+        .service-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .footer-glow {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+        }
+        .nav-glow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .beetlogo {
+            display: flex;
+            align-items: center;
+        }
+        .beetlogo-text {
+            color: #f0e6ff;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .beetlogo-b {
+            background: linear-gradient(90deg, #a855f7, #8b5cf6, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-right: 2px;
+        }
+        .order-button {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            transition: all 0.3s ease;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+        }
+        .order-button:hover {
+            background: linear-gradient(90deg, #7c3aed, #6d28d9);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(147, 51, 234, 0.3);
+        }
+        .view-more-btn {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+        .view-more-btn:hover {
+            background: rgba(168, 85, 247, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2);
+        }
+        .tab-button {
+            background: rgba(55, 15, 85, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 0 15px rgba(168, 85, 237, 0.3);
+        }
+        .tab-button:hover:not(.active) {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+        .price-tag {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .plan-header {
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), rgba(124, 58, 237, 0.3));
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .plan-content {
+            padding: 20px;
+        }
+        .plan-card {
+            background: rgba(55, 15, 85, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+            z-index: -1;
+        }
+        .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+        .hidden-plan {
+            display: none;
+        }
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li i {
+            color: #a855f7;
+            margin-right: 10px;
+        }
+        /* New button styles */
+        .get-started-btn {
+            /* Made the button darker */
+            background: linear-gradient(90deg, #7C3AED, #6D28D9);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+        .get-started-btn:hover {
+            background: linear-gradient(90deg, #6D28D9, #5B21B6);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+        }
+        .view-pricing-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+        }
+        .view-pricing-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.2);
+        }
+        /* Enhanced animations */
+        .service-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        .server-status-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .server-status-card:hover {
+            transform: translateY(-5px) rotateX(3deg);
+        }
+        .glass-effect {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .glass-effect:hover {
+            transform: translateY(-5px) rotateX(3deg);
+        }
+        /* Improved button spacing - side by side on all screens */
+        .button-container {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Stats section with colored squares and icons */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12rem; /* Increased gap between stats */
+            margin: 3rem 0;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            min-width: 180px; /* Added min-width for better spacing */
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-square {
+            width: 100px; /* Increased size */
+            height: 100px; /* Increased size */
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px; /* Increased margin */
+            overflow: hidden; /* Ensures the image stays within bounds */
+            box-shadow: none; /* Removed box-shadow */
+            border: none; /* Removed border */
+        }
+        .stat-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire area */
+            border-radius: 12px; /* Matches the container's border-radius */
+        }
+        .stat-number {
+            font-size: 2.5rem; /* Bigger font size for numbers */
+            font-weight: 800; /* Extra bold */
+            color: #f0e6ff;
+            margin-bottom: 5px; /* Small margin between number and description */
+            line-height: 1;
+        }
+        .stat-text {
+            font-size: 0.9rem; /* Smaller font size for description */
+            font-weight: 300; /* Lighter weight */
+            color: rgba(240, 230, 255, 0.7); /* Lighter color */
+            opacity: 0.9; /* Slightly transparent */
+            line-height: 1.2;
+        }
+        /* Discord login button style */
+        .discord-login-btn {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .discord-login-btn:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.05);
+        }
+        /* Footer Discord button style */
+        .footer-discord-btn {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+        }
+        .footer-discord-btn:hover {
+            background: linear-gradient(90deg, #7289DA, #5865F2);
+            transform: scale(1.1);
+        }
+        /* Discord login modal */
+        .discord-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        .discord-modal-content {
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .discord-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .discord-modal-header i {
+            font-size: 2.5rem;
+            color: #5865F2;
+            margin-right: 15px;
+        }
+        .discord-modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .discord-modal-body {
+            margin-bottom: 25px;
+            color: #DCDDDE;
+            line-height: 1.5;
+        }
+        .discord-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .discord-modal-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .discord-modal-primary {
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+        }
+        .discord-modal-primary:hover {
+            background: linear-gradient(90deg, #4752C4, #5865F2);
+            transform: translateY(-2px);
+        }
+        .discord-modal-secondary {
+            background: transparent;
+            color: #DCDDDE;
+            border: 1px solid #42454A;
+        }
+        .discord-modal-secondary:hover {
+            background: rgba(79, 84, 92, 0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #72767D;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-modal:hover {
+            color: #DCDDDE;
+        }
+        .discord-modal-footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #72767D;
+        }
+        /* User profile styles */
+        .user-profile-container {
+            position: relative;
+        }
+        .user-profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #5865F2;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .user-profile-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+        }
+        .user-profile-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 300px;
+            background: linear-gradient(135deg, #2C2F33, #23272A);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .user-profile-dropdown.active {
+            display: block;
+        }
+        .user-profile-header {
+            padding: 20px;
+            background: linear-gradient(90deg, #5865F2, #7289DA);
+            color: white;
+            text-align: center;
+        }
+        .user-profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+        .user-profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-profile-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .user-profile-email {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .user-profile-body {
+            padding: 20px;
+        }
+        .cart-section {
+            margin-bottom: 20px;
+        }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: white;
+        }
+        .cart-header i {
+            margin-right: 10px;
+            color: #5865F2;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 15px;
+            color: #DCDDDE;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        .cart-items {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .cart-item-name {
+            font-weight: 500;
+            color: white;
+        }
+        .cart-item-price {
+            color: #5865F2;
+            font-weight: bold;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 10px;
+            color: white;
+        }
+        .cart-total-text {
+            font-weight: bold;
+        }
+        .cart-total-price {
+            color: #5865F2;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .user-profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .user-profile-btn-action {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .view-cart-btn {
+            background: rgba(88, 101, 242, 0.2);
+            color: white;
+            border: 1px solid #5865F2;
+        }
+        .view-cart-btn:hover {
+            background: rgba(88, 101, 242, 0.3);
+        }
+        .logout-btn {
+            background: rgba(220, 53, 69, 0.2);
+            color: #DC3545;
+            border: 1px solid #DC3545;
+        }
+        .logout-btn:hover {
+            background: rgba(220, 53, 69, 0.3);
+        }
+        .add-to-cart-btn {
+            background: linear-gradient(90deg, #a855f7, #7c3aed);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+        .add-to-cart-btn:hover {
+            background: linear-gradient(90deg, #7c3aed, #6d28d9);
+            transform: translateY(-2px);
+        }
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        .notification.success {
+            background: linear-gradient(90deg, #10b981, #059669);
+        }
+        .notification.error {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-4 nav-glow" style="background: rgba(55, 15, 85, 0.7); backdrop-filter: blur(15px);">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="beetlogo">
+                <span class="beetlogo-text"><span class="beetlogo-b">B</span>eetHost™</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-white font-medium active">Home</a>
+                <a href="minecraft.html" class="nav-link text-white font-medium">Minecraft</a>
+                <a href="vps.html" class="nav-link text-white font-medium">VPS</a>
+                <a href="domains.html" class="nav-link text-white font-medium">Domains</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Discord Login Button (shown when not logged in) -->
+                <a href="#" id="discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- User Profile (shown when logged in) -->
+                <div id="user-profile-container" class="user-profile-container" style="display: none;">
+                    <div id="user-profile-btn" class="user-profile-btn">
+                        <img id="user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="user-profile-dropdown" class="user-profile-dropdown">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="dropdown-user-name" class="user-profile-name"></div>
+                            <div id="dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="cart-section">
+                                <div class="cart-header">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Cart</span>
+                                </div>
+                                <div id="cart-content">
+                                    <div class="cart-empty">Cart is empty</div>
+                                </div>
+                            </div>
+                            <div class="user-profile-actions">
+                                <div id="view-cart-btn" class="user-profile-btn-action view-cart-btn">View Cart</div>
+                                <div id="logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md-hidden" style="background: rgba(55, 15, 85, 0.7); backdrop-filter: blur(15px); margin-top: 10px; padding: 10px; border-radius: 8px;" id="mobile-menu">
+            <a href="index.html" class="block py-2 text-white font-medium">Home</a>
+            <a href="minecraft.html" class="block py-2 text-white font-medium">Minecraft</a>
+            <a href="vps.html" class="block py-2 text-white font-medium">VPS</a>
+            <a href="domains.html" class="block py-2 text-white font-medium">Domains</a>
+            <div class="mt-2">
+                <!-- Mobile Discord Login Button (shown when not logged in) -->
+                <a href="#" id="mobile-discord-login-btn" class="discord-login-btn">
+                    <i class="fab fa-discord mr-2"></i>
+                    <span>Login with Discord</span>
+                </a>
+                <!-- Mobile User Profile (shown when logged in) -->
+                <div id="mobile-user-profile-container" class="user-profile-container mt-2" style="display: none;">
+                    <div id="mobile-user-profile-btn" class="user-profile-btn mx-auto">
+                        <img id="mobile-user-avatar" src="" alt="User Avatar">
+                    </div>
+                    <div id="mobile-user-profile-dropdown" class="user-profile-dropdown mt-2">
+                        <div class="user-profile-header">
+                            <div class="user-profile-avatar">
+                                <img id="mobile-dropdown-user-avatar" src="" alt="User Avatar">
+                            </div>
+                            <div id="mobile-dropdown-user-name" class="user-profile-name"></div>
+                            <div id="mobile-dropdown-user-email" class="user-profile-email"></div>
+                        </div>
+                        <div class="user-profile-body">
+                            <div class="cart-section">
+                                <div class="cart-header">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Cart</span>
+                                </div>
+                                <div id="mobile-cart-content">
+                                    <div class="cart-empty">Cart is empty</div>
+                                </div>
+                            </div>
+                            <div class="user-profile-actions">
+                                <div id="mobile-view-cart-btn" class="user-profile-btn-action view-cart-btn">View Cart</div>
+                                <div id="mobile-logout-btn" class="user-profile-btn-action logout-btn">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Discord Login Modal -->
+    <div id="discord-modal" class="discord-modal">
+        <div class="discord-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="discord-modal-header">
+                <i class="fab fa-discord"></i>
+                <h2>Login with Discord</h2>
+            </div>
+            <div class="discord-modal-body">
+                <p>By logging in with Discord, you'll be able to access your hosting dashboard and join our community server.</p>
+            </div>
+            <div class="discord-modal-buttons">
+                <a href="#" class="discord-modal-btn discord-modal-primary" id="confirm-login-btn">
+                    Login
+                </a>
+                <a href="#" class="discord-modal-btn discord-modal-secondary" id="cancel-login-btn">
+                    Cancel
+                </a>
+            </div>
+            <div class="discord-modal-footer">
+                <p>You'll be redirected to Discord to authorize this action in a new tab.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">
+                Premium <span class="text-gradient-purple">Hosting</span> Solutions
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto fade-in">
+                Experience lightning-fast servers, 99.9% uptime, and 24/7 support for all your hosting needs
+            </p>
+            <div class="button-container fade-in">
+                <button id="get-started-btn" class="get-started-btn">
+                    <i class="fas fa-bolt mr-2"></i>
+                    Get Started Free
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                <a href="minecraft.html" class="view-pricing-btn">
+                    View Pricing
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Section with Colored Squares -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="stats-container fade-in">
+                <div class="stat-item">
+                    <div class="stat-square">
+                        <img src="https://illegal-peach-xrnkigtzzd.edgeone.app/image-removebg-preview%20(2).png" alt="Happy Customers">
+                    </div>
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-text">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-square">
+                        <img src="https://expensive-scarlet-rkktjqdrpx.edgeone.app/2nd.png" alt="Uptime Guarantee">
+                    </div>
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-text">Uptime Guarantee</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-square">
+                        <img src="https://sensitive-olive-r4uunoqhu7.edgeone.app/image-removebg-preview%20(1).png" alt="Global Locations">
+                    </div>
+                    <div class="stat-number">15+</div>
+                    <div class="stat-text">Global Locations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-square">
+                        <img src="https://political-silver-s3ra1epeea.edgeone.app/image-removebg-preview.png" alt="Security Monitoring">
+                    </div>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-text">Security Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Server Status Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4 fade-in">
+                Server <span class="text-gradient-purple">Status</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-16 max-w-2xl mx-auto fade-in">
+                Real-time monitoring of our global infrastructure
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="server-status-card p-6 rounded-xl fade-in">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">US East</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="w-2 h-2 rounded-full status-online mr-2"></span>
+                                <span class="text-sm status-online">Online</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-server text-purple-400"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Uptime</span>
+                                <span>99.9%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 99.9%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Ping</span>
+                                <span id="us-east-ping">16ms</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" id="us-east-ping-bar" style="width: 84%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Load</span>
+                                <span>50%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="server-status-card p-6 rounded-xl fade-in">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">India</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="w-2 h-2 rounded-full status-online mr-2"></span>
+                                <span class="text-sm status-online">Online</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-server text-purple-400"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Uptime</span>
+                                <span>99.8%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 99.8%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Ping</span>
+                                <span id="india-ping">8ms</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" id="india-ping-bar" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Load</span>
+                                <span>58%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 58%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="server-status-card p-6 rounded-xl fade-in">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Singapore</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="w-2 h-2 rounded-full status-online mr-2"></span>
+                                <span class="text-sm status-online">Online</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-server text-purple-400"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Uptime</span>
+                                <span>99.9%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 99.9%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Ping</span>
+                                <span id="singapore-ping">14ms</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" id="singapore-ping-bar" style="width: 86%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Load</span>
+                                <span>28%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 28%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="server-status-card p-6 rounded-xl fade-in">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Germany</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="w-2 h-2 rounded-full status-maintenance mr-2"></span>
+                                <span class="text-sm status-maintenance">Maintenance</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-tools text-purple-400"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Uptime</span>
+                                <span>99.7%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 99.7%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Ping</span>
+                                <span id="germany-ping">0ms</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" id="germany-ping-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Load</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="ping-indicator">
+                                <div class="ping-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Hosting Services Section -->
+    <section id="hosting-services" class="py-20 gradient-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Our <span class="text-gradient-purple">Hosting</span> Services
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="minecraft.html" class="service-card p-8 rounded-xl card-hover fade-in">
+                    <div class="text-center">
+                        <div class="service-icon floating">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Minecraft Hosting</h3>
+                        <p class="mb-6">High-performance Minecraft servers with instant setup, mod support, and 24/7 uptime</p>
+                        <div class="inline-block px-6 py-2 rounded-full bg-purple-900/50 text-purple-200 text-sm">
+                            Starting at $3/mo
+                        </div>
+                    </div>
+                </a>
+                <a href="vps.html" class="service-card p-8 rounded-xl card-hover fade-in">
+                    <div class="text-center">
+                        <div class="service-icon floating">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">VPS Hosting</h3>
+                        <p class="mb-6">Powerful virtual private servers with full root access and dedicated resources</p>
+                        <div class="inline-block px-6 py-2 rounded-full bg-purple-900/50 text-purple-200 text-sm">
+                            Starting at $10/mo
+                        </div>
+                    </div>
+                </a>
+                <a href="domains.html" class="service-card p-8 rounded-xl card-hover fade-in">
+                    <div class="text-center">
+                        <div class="service-icon floating">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Domain Registration</h3>
+                        <p class="mb-6">Register your perfect domain name with free privacy protection and easy management</p>
+                        <div class="inline-block px-6 py-2 rounded-full bg-purple-900/50 text-purple-200 text-sm">
+                            Starting at $2.99/yr
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                Why Choose <span class="text-gradient-purple">BeetHost</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Lightning Fast</h3>
+                    <p>Our servers are optimized for speed with NVMe SSDs and latest generation CPUs</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Secure & Reliable</h3>
+                    <p>Enterprise-grade security with DDoS protection and 99.9% uptime guarantee</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="text-4xl mb-4 feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">24/7 Support</h3>
+                    <p>Our expert team is always ready to help you with any issues or questions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 fade-in">
+                What Our <span class="text-gradient-purple">Customers</span> Say
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">John Doe</h4>
+                            <div class="text-purple-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"BeetHost has been amazing for my Minecraft server. No lag and great support!"</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Jane Smith</h4>
+                            <div class="text-purple-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The VPS hosting is incredibly fast and reliable. Best value for money!"</p>
+                </div>
+                <div class="glass-effect p-8 rounded-xl card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Mike Johnson</h4>
+                            <div class="text-purple-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Domain registration was seamless and the customer support is top-notch."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-10" style="background-color: #000000; border-top: 1px solid rgba(147, 51, 234, 0.2);">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="beetlogo">
+                        <span class="beetlogo-text"><span class="beetlogo-b">B</span>eetHost™</span>
+                    </div>
+                    <p class="mt-2 text-gray-400">© 2023 BeetHost. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://discord.gg/dsxZb62r" target="_blank" class="footer-discord-btn">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <p class="text-purple-400 font-medium footer-glow">Made by Travis</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Cart management
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Function to update cart display
+        function updateCartDisplay() {
+            const cartContent = document.getElementById('cart-content');
+            const mobileCartContent = document.getElementById('mobile-cart-content');
+            if (cart.length === 0) {
+                cartContent.innerHTML = '<div class="cart-empty">Cart is empty</div>';
+                mobileCartContent.innerHTML = '<div class="cart-empty">Cart is empty</div>';
+            } else {
+                let cartHTML = '<div class="cart-items">';
+                let total = 0;
+                cart.forEach(item => {
+                    cartHTML += `
+                        <div class="cart-item">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += item.price;
+                });
+                cartHTML += '</div>';
+                cartHTML += `
+                    <div class="cart-total">
+                        <span class="cart-total-text">Total:</span>
+                        <span class="cart-total-price">$${total.toFixed(2)}</span>
+                    </div>
+                `;
+                cartContent.innerHTML = cartHTML;
+                mobileCartContent.innerHTML = cartHTML;
+            }
+            // Save cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Function to add item to cart
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartDisplay();
+            // Show notification
+            showNotification(`${name} added to cart!`, 'success');
+        }
+
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const discordLoginBtn = document.getElementById('discord-login-btn');
+            const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+            const userProfileContainer = document.getElementById('user-profile-container');
+            const mobileUserProfileContainer = document.getElementById('mobile-user-profile-container');
+
+            if (user) {
+                // User is logged in
+                discordLoginBtn.style.display = 'none';
+                mobileDiscordLoginBtn.style.display = 'none';
+                userProfileContainer.style.display = 'block';
+                mobileUserProfileContainer.style.display = 'block';
+
+                // Set user avatar
+                document.getElementById('user-avatar').src = user.avatar;
+                document.getElementById('dropdown-user-avatar').src = user.avatar;
+                document.getElementById('mobile-user-avatar').src = user.avatar;
+                document.getElementById('mobile-dropdown-user-avatar').src = user.avatar;
+
+                // Set user name and email
+                document.getElementById('dropdown-user-name').textContent = user.username;
+                document.getElementById('dropdown-user-email').textContent = user.email;
+                document.getElementById('mobile-dropdown-user-name').textContent = user.username;
+                document.getElementById('mobile-dropdown-user-email').textContent = user.email;
+
+                // Update cart display
+                updateCartDisplay();
+            } else {
+                // User is not logged in
+                discordLoginBtn.style.display = 'flex';
+                mobileDiscordLoginBtn.style.display = 'flex';
+                userProfileContainer.style.display = 'none';
+                mobileUserProfileContainer.style.display = 'none';
+            }
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Discord login modal
+        const discordModal = document.getElementById('discord-modal');
+        const discordLoginBtn = document.getElementById('discord-login-btn');
+        const mobileDiscordLoginBtn = document.getElementById('mobile-discord-login-btn');
+        const closeModal = document.querySelector('.close-modal');
+        const cancelLoginBtn = document.getElementById('cancel-login-btn');
+        const confirmLoginBtn = document.getElementById('confirm-login-btn');
+
+        // Open modal when login button is clicked
+        discordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        mobileDiscordLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'block';
+        });
+
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', () => {
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when Cancel is clicked
+        cancelLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            discordModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', (e) => {
+            if (e.target === discordModal) {
+                discordModal.style.display = 'none';
+            }
+        });
+
+        // Handle confirm login button - Open Discord OAuth in a new tab
+        confirmLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Store the intent to join Discord server in localStorage
+            localStorage.setItem('joinDiscordServer', 'true');
+
+            // Open Discord OAuth in a new tab
+            const clientId = '1414955989610008586';
+            const redirectUri = 'https://www.beethost.xyz/';
+            const scopes = 'identify email';
+
+            const oauthUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}`;
+
+            // Open in a new tab
+            window.open(oauthUrl, '_blank');
+
+            // Close the modal
+            discordModal.style.display = 'none';
+
+            // Show notification
+            showNotification('Please complete the login in the new tab', 'success');
+        });
+
+        // Function to get user info from Discord API
+        async function getUserInfo(code) {
+            try {
+                // In a real implementation, you would exchange the code for an access token on your server
+                // For this demo, we'll simulate getting user info from Discord
+
+                // Simulate API call to get user info
+                // In a real app, this would be a server-side call to Discord's API
+                const mockUserInfo = {
+                    id: '123456789',
+                    username: 'DiscordUser',
+                    email: 'user@example.com',
+                    avatar: 'https://cdn.discordapp.com/embed/avatars/0.png'
+                };
+
+                return mockUserInfo;
+            } catch (error) {
+                console.error('Error getting user info:', error);
+                showNotification('Failed to login with Discord. Please try again.', 'error');
+                return null;
+            }
+        }
+
+        // Check if user should be redirected to Discord server after login
+        window.addEventListener('load', async () => {
+            // Check if we have a code parameter in the URL (indicating OAuth callback)
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+
+            // If we have a code and the user intended to join the server
+            if (code && localStorage.getItem('joinDiscordServer') === 'true') {
+                // Clear the flag
+                localStorage.removeItem('joinDiscordServer');
+
+                // Get user info from Discord
+                const userInfo = await getUserInfo(code);
+
+                if (userInfo) {
+                    // Save user to localStorage
+                    localStorage.setItem('user', JSON.stringify(userInfo));
+
+                    // Show success notification
+                    showNotification('Successfully logged in with Discord!', 'success');
+
+                    // Redirect to Discord server
+                    window.open('https://discord.gg/dsxZb62r', '_blank');
+
+                    // Update UI
+                    checkLoginStatus();
+
+                    // Clean up the URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            } else {
+                // Just check login status
+                checkLoginStatus();
+            }
+        });
+
+        // User profile dropdown toggle
+        const userProfileBtn = document.getElementById('user-profile-btn');
+        const userProfileDropdown = document.getElementById('user-profile-dropdown');
+        const mobileUserProfileBtn = document.getElementById('mobile-user-profile-btn');
+        const mobileUserProfileDropdown = document.getElementById('mobile-user-profile-dropdown');
+
+        userProfileBtn.addEventListener('click', () => {
+            userProfileDropdown.classList.toggle('active');
+        });
+
+        mobileUserProfileBtn.addEventListener('click', () => {
+            mobileUserProfileDropdown.classList.toggle('active');
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userProfileBtn.contains(e.target) && !userProfileDropdown.contains(e.target)) {
+                userProfileDropdown.classList.remove('active');
+            }
+            if (!mobileUserProfileBtn.contains(e.target) && !mobileUserProfileDropdown.contains(e.target)) {
+                mobileUserProfileDropdown.classList.remove('active');
+            }
+        });
+
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            userProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        mobileLogoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('user');
+            checkLoginStatus();
+            mobileUserProfileDropdown.classList.remove('active');
+            showNotification('Successfully logged out!', 'success');
+        });
+
+        // View cart functionality
+        const viewCartBtn = document.getElementById('view-cart-btn');
+        const mobileViewCartBtn = document.getElementById('mobile-view-cart-btn');
+
+        viewCartBtn.addEventListener('click', () => {
+            // In a real app, this would navigate to a cart page
+            showNotification('Cart feature would navigate to a dedicated cart page in a full implementation.', 'success');
+        });
+
+        mobileViewCartBtn.addEventListener('click', () => {
+            // In a real app, this would navigate to a cart page
+            showNotification('Cart feature would navigate to a dedicated cart page in a full implementation.', 'success');
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Get Started button scroll to hosting services
+        const getStartedBtn = document.getElementById('get-started-btn');
+        getStartedBtn.addEventListener('click', () => {
+            document.getElementById('hosting-services').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Simulate real-time ping updates
+        function updatePings() {
+            // US East
+            const usEastPing = Math.floor(Math.random() * 10) + 12; // 12-21ms
+            document.getElementById('us-east-ping').textContent = `${usEastPing}ms`;
+            document.getElementById('us-east-ping-bar').style.width = `${100 - (usEastPing / 100) * 100}%`;
+
+            // India
+            const indiaPing = Math.floor(Math.random() * 6) + 5; // 5-10ms
+            document.getElementById('india-ping').textContent = `${indiaPing}ms`;
+            document.getElementById('india-ping-bar').style.width = `${100 - (indiaPing / 100) * 100}%`;
+
+            // Singapore
+            const singaporePing = Math.floor(Math.random() * 8) + 10; // 10-17ms
+            document.getElementById('singapore-ping').textContent = `${singaporePing}ms`;
+            document.getElementById('singapore-ping-bar').style.width = `${100 - (singaporePing / 100) * 100}%`;
+
+            // Germany (in maintenance, ping remains 0)
+            document.getElementById('germany-ping').textContent = `0ms`;
+            document.getElementById('germany-ping-bar').style.width = `0%`;
+        }
+
+        // Update pings every 3 seconds
+        setInterval(updatePings, 3000);
+    </script>
+</body>
+</html>
